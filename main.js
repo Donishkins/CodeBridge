@@ -1,12 +1,12 @@
-// Описываем структуру меню (Тулбокса) с добавленными переменными
+// 1. Описываем структуру меню (Тулбокс)
 const toolboxConfig = {
   "kind": "categoryToolbox",
   "contents": [
     {
       "kind": "category",
       "name": "Переменные",
-      "colour": "#f1c40f", // Наш желтый цвет из дизайна
-      "custom": "VARIABLE" // Это волшебное слово заставит Blockly создать меню переменных
+      "colour": "#f1c40f",
+      "custom": "VARIABLE"
     },
     {
       "kind": "category",
@@ -14,18 +14,7 @@ const toolboxConfig = {
       "colour": "#2ecc71",
       "contents": [
         { "kind": "block", "type": "controls_if" },
-        { "kind": "block", "type": "logic_compare" },
-        { "kind": "block", "type": "logic_operation" },
-        { "kind": "block", "type": "logic_boolean" }
-      ]
-    },
-    {
-      "kind": "category",
-      "name": "Циклы",
-      "colour": "#9b59b6",
-      "contents": [
-        { "kind": "block", "type": "controls_repeat_ext" },
-        { "kind": "block", "type": "controls_whileUntil" }
+        { "kind": "block", "type": "logic_compare" }
       ]
     },
     {
@@ -49,35 +38,94 @@ const toolboxConfig = {
   ]
 };
 
+// ==========================================
+// 2. СОЗДАЕМ ГЕНЕРАТОР КОДА ДЛЯ C++
+// ==========================================
+const cppGenerator = new Blockly.Generator('CPP');
 
-// Инициализируем рабочее пространство после загрузки страницы
+// Настраиваем приоритеты операций
+cppGenerator.ORDER_ATOMIC = 0;
+cppGenerator.ORDER_NONE = 99;
+
+// Правило для текстовой строки ("Привет")
+cppGenerator.forBlock['text'] = function(block) {
+    const textValue = block.getFieldValue('TEXT');
+    return ['"' + textValue + '"', cppGenerator.ORDER_ATOMIC];
+};
+
+// Правило для вывода в консоль (std::cout)
+cppGenerator.forBlock['text_print'] = function(block, generator) {
+    const msg = generator.valueToCode(block, 'TEXT', cppGenerator.ORDER_NONE) || '""';
+    return `    std::cout << ${msg} << std::endl;\n`;
+};
+
+// Правило для чисел
+cppGenerator.forBlock['math_number'] = function(block) {
+    const code = String(block.getFieldValue('NUM'));
+    return [code, cppGenerator.ORDER_ATOMIC];
+};
+
+// Правило для математики (+, -, *, /)
+cppGenerator.forBlock['math_arithmetic'] = function(block, generator) {
+    const op = block.getFieldValue('OP');
+    const map = { 'ADD': '+', 'MINUS': '-', 'MULTIPLY': '*', 'DIVIDE': '/' };
+    const operator = map[op];
+    const val1 = generator.valueToCode(block, 'A', cppGenerator.ORDER_NONE) || '0';
+    const val2 = generator.valueToCode(block, 'B', cppGenerator.ORDER_NONE) || '0';
+    return [`${val1} ${operator} ${val2}`, cppGenerator.ORDER_ATOMIC];
+};
+
+// Правила для переменных (для MVP считаем их целыми числами - int)
+cppGenerator.forBlock['variables_set'] = function(block, generator) {
+    const varName = Blockly.Variables.getVariable(workspace, block.getFieldValue('VAR')).name;
+    const value = generator.valueToCode(block, 'VALUE', cppGenerator.ORDER_NONE) || '0';
+    return `    int ${varName} = ${value};\n`; 
+};
+
+cppGenerator.forBlock['variables_get'] = function(block, generator) {
+    const varName = Blockly.Variables.getVariable(workspace, block.getFieldValue('VAR')).name;
+    return [varName, cppGenerator.ORDER_ATOMIC];
+};
+
+
+// ==========================================
+// 3. ИНИЦИАЛИЗАЦИЯ И СВЯЗЬ С ИНТЕРФЕЙСОМ
+// ==========================================
+let workspace; // Делаем переменную глобальной
+
 document.addEventListener("DOMContentLoaded", function () {
     
-    // Внедряем Blockly в наш div
-    const workspace = Blockly.inject('blocklyDiv', {
+    // Внедряем Blockly
+    workspace = Blockly.inject('blocklyDiv', {
         toolbox: toolboxConfig,
         scrollbars: true,
-        trashcan: true, // Добавляем корзину
+        trashcan: true,
         theme: Blockly.Themes.Modern
     });
 
-    // Добавляем слушатель событий: реагируем на любые изменения на холсте
+    // Слушатель изменений
     workspace.addChangeListener(updateCode);
 
     function updateCode(event) {
-        // Фильтруем события, чтобы реагировать только на перетаскивание, изменение или удаление блоков
+        // Игнорируем события, которые не меняют логику (например, клики по UI)
         if (event.type == Blockly.Events.BLOCK_MOVE || 
             event.type == Blockly.Events.BLOCK_CHANGE || 
             event.type == Blockly.Events.BLOCK_DELETE) {
             
-            // Подсчитываем количество блоков для проверки связи
-            const currentBlocksCount = workspace.getAllBlocks(false).length;
             const codeArea = document.getElementById('codeArea');
+            const currentBlocksCount = workspace.getAllBlocks(false).length;
             
             if (currentBlocksCount > 0) {
-                codeArea.innerText = `// Обнаружено блоков на холсте: ${currentBlocksCount}\n// Скоро здесь будет генерироваться C++ код...`;
+                // 1. Генерируем "мясо" программы из блоков
+                const generatedCore = cppGenerator.workspaceToCode(workspace);
+                
+                // 2. Оборачиваем это в базовую структуру C++ (Header и Main)
+                const fullCode = `#include <iostream>\n\nint main() {\n\n${generatedCore}\n    return 0;\n}`;
+                
+                // 3. Выводим на экран
+                codeArea.innerText = fullCode;
             } else {
-                codeArea.innerText = `// Перетащите блоки на рабочую область слева,\n// чтобы увидеть изменения здесь...`;
+                codeArea.innerText = "// Перетащите блоки на рабочую область слева,\n// чтобы увидеть изменения здесь...";
             }
         }
     }
