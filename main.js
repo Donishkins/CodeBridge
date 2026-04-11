@@ -1,7 +1,13 @@
-// Описываем структуру меню (Тулбокса) с базовыми блоками
+// Описываем структуру меню (Тулбокса) с добавленными переменными
 const toolboxConfig = {
   "kind": "categoryToolbox",
   "contents": [
+    {
+      "kind": "category",
+      "name": "Переменные",
+      "colour": "#f1c40f", // Наш желтый цвет из дизайна
+      "custom": "VARIABLE" // Это волшебное слово заставит Blockly создать меню переменных
+    },
     {
       "kind": "category",
       "name": "Логика",
@@ -42,6 +48,7 @@ const toolboxConfig = {
     }
   ]
 };
+
 
 // Инициализируем рабочее пространство после загрузки страницы
 document.addEventListener("DOMContentLoaded", function () {
