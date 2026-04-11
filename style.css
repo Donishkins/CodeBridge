@@ -1,4 +1,4 @@
-/* Современный дизайн CodeBridge */
+/* Современный дизайн CodeBridge - Python Version */
 :root {
     --bg-color: #f8f9fa;
     --text-color: #2c3e50;
@@ -6,7 +6,7 @@
     --header-bg: #ffffff;
     --border-color: #e0e0e0;
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    --primary-blue: #007bff;
+    --primary-blue: #3776ab; /* Изменен на классический синий цвет Python */
 }
 
 body {
@@ -20,7 +20,6 @@ body {
     min-height: 100vh;
 }
 
-/* Шапка и Подвал */
 .main-header {
     background-color: var(--header-bg);
     padding: 1rem 3rem;
@@ -43,7 +42,7 @@ body {
     text-align: center;
 }
 
-/* Логотип */
+/* Логотип стилизован под Python */
 .logo {
     font-size: 1.6rem;
     font-weight: 800;
@@ -54,13 +53,14 @@ body {
 }
 
 .logo::before {
-    content: '{ }';
+    content: '>>>'; /* Python prompt */
     font-family: monospace;
     background-color: var(--primary-blue);
     color: white;
     padding: 4px 8px;
     border-radius: 6px;
     font-size: 1.2rem;
+    letter-spacing: -1px;
 }
 
 .main-nav ul {
@@ -82,7 +82,6 @@ body {
     color: var(--primary-blue);
 }
 
-/* Основной контейнер приложения (Сплит-скрин) */
 .app-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -92,7 +91,6 @@ body {
     gap: 2rem;
 }
 
-/* Общие стили для панелей с карточным эффектом */
 .visual-panel, .code-panel {
     background-color: var(--panel-bg);
     border-radius: 12px;
@@ -100,14 +98,13 @@ body {
     border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* Важно, чтобы Blockly не вылезал за края */
+    overflow: hidden;
 }
 
 .visual-panel {
-    padding: 0; /* Blockly сам создаст нужные отступы внутри */
+    padding: 0;
 }
 
-/* Панель Кода (Темная тема) */
 .code-panel {
     background-color: #1e1e1e;
     color: #d4d4d4;
@@ -125,7 +122,7 @@ body {
 
 .code-output {
     font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 0.95rem;
+    font-size: 1.05rem; /* Чуть крупнее для читаемости */
     line-height: 1.6;
     margin: 0;
     white-space: pre-wrap;
