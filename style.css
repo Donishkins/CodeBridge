@@ -1,26 +1,16 @@
 /* Современный дизайн CodeBridge */
 :root {
-    --bg-color: #f8f9fa; /* Светлый серый фон */
-    --text-color: #2c3e50; /* Темный текст */
-    --panel-bg: #ffffff; /* Белые панели */
+    --bg-color: #f8f9fa;
+    --text-color: #2c3e50;
+    --panel-bg: #ffffff;
     --header-bg: #ffffff;
-    --border-color: #e0e0e0; /* Мягкие границы */
-    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Легкая тень */
-    
-    /* Брендовые цвета */
-    --primary-blue: #007bff; /* Основной синий */
-    --accent-blue: #17a2b8; /* Ярко-голубой */
-
-    /* Цвета блоков */
-    --block-var: #f1c40f; /* Желтый - Переменные */
-    --block-logic: #2ecc71; /* Зеленый - Логика */
-    --block-loop: #9b59b6; /* Фиолетовый - Циклы */
-    --block-func: #3498db; /* Синий - Функции */
-    --block-start: #e74c3c; /* Красный - Старт */
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --primary-blue: #007bff;
 }
 
 body {
-    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Более современный шрифт */
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: var(--bg-color);
@@ -30,7 +20,7 @@ body {
     min-height: 100vh;
 }
 
-/* Шапка и Подвал с тенями */
+/* Шапка и Подвал */
 .main-header {
     background-color: var(--header-bg);
     padding: 1rem 3rem;
@@ -50,19 +40,19 @@ body {
     margin-top: auto;
     font-size: 0.9rem;
     color: #7f8c8d;
+    text-align: center;
 }
 
 /* Логотип */
 .logo {
     font-size: 1.6rem;
-    font-weight: 800; /* Очень жирный */
+    font-weight: 800;
     color: var(--primary-blue);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-/* Имитация значка логотипа {} -> [] */
 .logo::before {
     content: '{ }';
     font-family: monospace;
@@ -92,107 +82,51 @@ body {
     color: var(--primary-blue);
 }
 
-/* Контейнер */
+/* Основной контейнер приложения (Сплит-скрин) */
 .app-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     flex: 1;
     overflow: hidden;
-    padding: 2rem; /* Добавили отступы вокруг приложения */
+    padding: 2rem;
     gap: 2rem;
 }
 
 /* Общие стили для панелей с карточным эффектом */
 .visual-panel, .code-panel {
     background-color: var(--panel-bg);
-    border-radius: 12px; /* Сильное закругление */
+    border-radius: 12px;
     box-shadow: var(--shadow);
-    padding: 1.5rem;
-    overflow-y: auto;
     border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Важно, чтобы Blockly не вылезал за края */
 }
 
 .visual-panel {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1.5rem;
+    padding: 0; /* Blockly сам создаст нужные отступы внутри */
 }
 
-/* Заголовки */
-h3 {
-    margin-top: 0;
-    font-weight: 700;
-    color: #34495e;
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-}
-
-/* Библиотека Блоков */
-.block-library {
-    border-right: 1px solid var(--border-color);
-    padding-right: 1.5rem;
-}
-
-/* Красивые цветные блоки */
-.mock-block {
-    color: white;
-    padding: 12px;
-    margin-bottom: 12px;
-    border-radius: 8px; /* Закругление блоков */
-    cursor: grab;
-    user-select: none;
-    text-align: left;
-    font-weight: 600;
-    font-size: 0.9rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.mock-block:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-/* Назначение цветов блокам в HTML (добавьте эти классы) */
-.library-block.var { background-color: var(--block-var); }
-.library-block.logic { background-color: var(--block-logic); }
-.library-block.loop { background-color: var(--block-loop); }
-.library-block.func { background-color: var(--block-func); }
-.placed-block.start { background-color: var(--block-start); cursor: default;}
-.placed-block.output { background-color: var(--accent-blue); cursor: default;}
-
-
-/* Холст с сеткой */
-.block-canvas {
-    background-color: #ffffff;
-    background-image: radial-gradient(#e0e0e0 1px, transparent 1px); /* Точечная сетка */
-    background-size: 20px 20px;
-    border: 2px dashed #b0bec5;
-    border-radius: 12px;
-    padding: 1.5rem;
-}
-
-/* Панель Кода (улучшенная темная тема) */
+/* Панель Кода (Темная тема) */
 .code-panel {
-    background-color: #1e1e1e; /* Глубокий серый */
+    background-color: #1e1e1e;
     color: #d4d4d4;
-    border: none;
+    padding: 1.5rem;
+    overflow-y: auto;
 }
 
 .code-panel h3 {
     color: #ecf0f1;
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
 }
 
 .code-output {
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace; /* Моноширинный шрифт */
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
     font-size: 0.95rem;
     line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
 }
-
-/* Имитация синтаксической подсветки */
-.code-output .keyword { color: #569cd6; } /* Синий */
-.code-output .string { color: #ce9178; }  /* Оранжевый */
-.code-output .comment { color: #6a9955; font-style: italic; } /* Зеленый */
