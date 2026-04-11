@@ -1,0 +1,129 @@
+/* Базовые стили */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --header-bg: #fff;
+    --border-color: #ddd;
+    --block-color: #3498db;
+    --block-placed-color: #2ecc71;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Шапка и Подвал */
+.main-header, .main-footer {
+    background-color: var(--header-bg);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-footer {
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--block-color);
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+/* Основной контейнер приложения */
+.app-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Разделение экрана 50/50 */
+    flex: 1;
+    overflow: hidden; /* Важно для прокрутки панелей */
+}
+
+/* Общие стили для панелей */
+.visual-panel, .code-panel {
+    padding: 1rem;
+    overflow-y: auto; /* Прокрутка внутри панели */
+}
+
+.visual-panel {
+    border-right: 1px solid var(--border-color);
+    display: grid;
+    grid-template-columns: 200px 1fr; /* Библиотека | Холст */
+    gap: 1rem;
+}
+
+/* Левая панель: Библиотека */
+.block-library {
+    border-right: 1px solid var(--border-color);
+    padding-right: 1rem;
+}
+
+/* Стилизация заглушек-блоков */
+.mock-block {
+    background-color: var(--block-color);
+    color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    cursor: grab;
+    user-select: none;
+    text-align: center;
+}
+
+.library-block {
+    opacity: 0.8;
+}
+
+.placed-block {
+    background-color: var(--block-placed-color);
+    cursor: default;
+}
+
+/* Левая панель: Холст */
+.block-canvas {
+    background-color: #fff;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Правая панель: Код */
+.code-panel {
+    background-color: #2c3e50; /* Темная тема для кода */
+    color: #ecf0f1;
+}
+
+.code-panel h3 {
+    margin-top: 0;
+}
+
+.code-output {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap; /* Сохраняет отступы и перенос строк */
+}

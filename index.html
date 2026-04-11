@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeBridge MVP - Прототип Интерфейса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">CodeBridge</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Уроки</a></li>
+                <li><a href="#">О проекте</a></li>
+                <li><a href="#">Помощь</a></li>
+                <li><a href="#">Войти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="app-container">
+        
+        <section class="visual-panel">
+            <aside class="block-library">
+                <h3>Библиотека Блоков</h3>
+                <div class="mock-block library-block">Переменная</div>
+                <div class="mock-block library-block">Условие IF</div>
+                <div class="mock-block library-block">Цикл FOR</div>
+                <div class="mock-block library-block">Матем. Операция</div>
+            </aside>
+            <div class="block-canvas">
+                <h3>Рабочее пространство (Холст)</h3>
+                <p>Перетащите блоки сюда...</p>
+                <div class="mock-block placed-block">START</div>
+                <div class="mock-block placed-block">Вывод("Hello CodeBridge!")</div>
+            </div>
+        </section>
+
+        <section class="code-panel">
+            <h3>Генерируемый Код (C++)</h3>
+            <pre class="code-output">
+<code>
+#include &lt;iostream&gt;
+
+// Главная функция программы
+int main() {
+    
+    // Блок Вывод: Выводит сообщение в консоль
+    std::cout << "Hello CodeBridge!" << std::endl;
+
+    return 0;
+}
+</code>
+            </pre>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 CodeBridge Project. MVP v0.1</p>
+    </footer
+
+</body>
+</html>
