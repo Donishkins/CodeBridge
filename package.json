@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/Donishkins/CodeBridge#readme",
   "dependencies": {
+    "express": "^5.2.1",
     "sqlite3": "^6.0.1"
   }
 }

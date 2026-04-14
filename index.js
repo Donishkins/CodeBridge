@@ -1,32 +1,38 @@
+const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const app = express();
+
+app.use(express.json()); // Чтобы сервер понимал JSON-данные
+app.use(express.static('.')); // Чтобы сервер видел твой index.html
 
 // Открываем файл базы (если его нет, он создастся автоматически)
 const db = new sqlite3.Database('./test.db');
 
 db.serialize(() => {
-  // 1. ПЕРВЫМ ДЕЛОМ: Создаем таблицу, если её еще нет
   db.run(`CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL
   )`);
 
-  console.log("Таблица проверена/создана.");
+  // Маршрут для сохранения ника
+  app.post('/add-user', (req, res) => {
+    const { name } = req.body;
+    const stmt = db.prepare("INSERT INTO users (name) VALUES (?)");
 
-  // 2. ВТОРЫМ ДЕЛОМ: Вставляем данные
-  const stmt = db.prepare("INSERT INTO users (name) VALUES (?)");
-  stmt.run("Nadia");
-  stmt.finalize();
-
-  console.log("Данные добавлены.");
-
-  // 3. ТРЕТЬИМ ДЕЛОМ: Читаем, что получилось
-  db.each("SELECT id, name FROM users", (err, row) => {
-    if (err) {
-      console.error(err.message);
-    }
-    console.log(`В базе найден юзер: ID ${row.id}, Имя: ${row.name}`);
+    stmt.run(name, function (err) {
+      if (err) {
+        res.status(500).send("Ошибка базы данных");
+      } else {
+        res.status(200).send("Успешно!");
+        console.log(`Добавлен: ${name}`);
+      }
+    });
+    stmt.finalize();
   });
-});
 
-// Закрываем соединение в самом конце
-db.close();
+  app.listen(3000, () => {
+    console.log('Сервер запущен: http://localhost:3000');
+  });
+
+});

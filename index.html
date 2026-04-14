@@ -1,57 +1,30 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeBridge MVP</title>
-    <link rel="stylesheet" href="style.css">
-    
-    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+    <title>Document</title>
 </head>
 <body>
+    <form id="userForm">
+  <input type="text" id="username" placeholder="Введи ник" required>
+  <button type="submit">Сохранить в базу</button>
+</form>
 
-    <header class="main-header">
-        <div class="logo">CodeBridge</div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="#">Уроки</a></li>
-                <li><a href="#">О проекте</a></li>
-                <li><a href="#">Помощь</a></li>
-                <li><a href="#">Личный кабинет</a></li>
-            </ul>
-        </nav>
-    </header>
+<script>
+  document.getElementById('userForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); // Чтобы страница не перезагружалась
+    const name = document.getElementById('username').value;
 
-    <main class="app-container">
-        <section class="visual-panel">
-            <div class="panel-header-title">ВИЗУАЛЬНЫЕ БЛОКИ И РАБОЧЕЕ ПРОСТРАНСТВО</div>
-            <div id="blocklyDiv" style="height: calc(100% - 40px); width: 100%;"></div>
-        </section>
+    // Отправляем данные на сервер
+    const response = await fetch('/add-user', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name })
+    });
 
-        <section class="code-panel">
-            <div class="code-header">
-                <h3>ГЕНЕРИРУЕМЫЙ КОД (PYTHON)</h3>
-                <button id="runBtn" class="run-button">▶ Запустить</button>
-            </div>
-            
-            <pre class="code-output"><code id="codeArea">
-# Перетащите блоки на рабочую область слева,
-# чтобы увидеть изменения здесь...
-            </code></pre>
-
-            <div id="consoleWindow" class="console-window">
-                <div class="console-header">
-                    <span>Терминал вывода</span>
-                    <button id="closeConsole" class="close-btn">✖</button>
-                </div>
-                <pre id="consoleOutput" class="console-body"></pre>
-            </div>
-        </section>
-    </main>
-
-    <script src="main.js"></script>
+    if (response.ok) alert("Ник сохранен!");
+  });
+</script>
 </body>
 </html>
