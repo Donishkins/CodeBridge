@@ -1,0 +1,22 @@
+{
+  "name": "nadia",
+  "version": "1.0.0",
+  "description": "Pashunchik Danisik Nadechka Iskanchik",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Donishkins/CodeBridge.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Donishkins/CodeBridge/issues"
+  },
+  "homepage": "https://github.com/Donishkins/CodeBridge#readme",
+  "dependencies": {
+    "sqlite3": "^6.0.1"
+  }
+}
