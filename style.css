@@ -189,3 +189,47 @@ body {
     overflow-y: auto;
     white-space: pre-wrap;
 }
+
+.dashboard-card {
+    text-align: center;
+}
+
+.avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    background: #edf2f7;
+    border: 3px solid #667eea;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.status {
+    color: #48bb78;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.info-block {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.5;
+}
+
+.submit-btn.logout {
+    background: #e53e3e; /* Красный цвет для кнопки выхода */
+}
+
+.submit-btn.logout:hover {
+    background: #c53030;
+}

@@ -3,36 +3,63 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const app = express();
 
-app.use(express.json()); // Чтобы сервер понимал JSON-данные
-app.use(express.static('.')); // Чтобы сервер видел твой index.html
+app.use(express.json());
+app.use(express.static('.'));
 
-// Открываем файл базы (если его нет, он создастся автоматически)
 const db = new sqlite3.Database('./test.db');
 
+// Подготавливаем таблицу один раз при запуске
 db.serialize(() => {
   db.run(`CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-  )`);
+    name TEXT NOT NULL,
+    password TEXT NOT NULL
+  )`);        
+});
 
-  // Маршрут для сохранения ника
-  app.post('/add-user', (req, res) => {
-    const { name } = req.body;
-    const stmt = db.prepare("INSERT INTO users (name) VALUES (?)");
+// Регистрация
+app.post('/register', (req, res) => {
+  const { name, password } = req.body;
 
-    stmt.run(name, function (err) {
-      if (err) {
-        res.status(500).send("Ошибка базы данных");
-      } else {
-        res.status(200).send("Успешно!");
-        console.log(`Добавлен: ${name}`);
-      }
-    });
-    stmt.finalize();
+  if (!name || !password) {
+    return res.status(400).send("Имя и пароль обязательны");
+  }
+
+  const stmt = db.prepare("INSERT INTO users (name, password) VALUES (?, ?)");
+  stmt.run(name, password, function (err) {
+    if (err) {
+      console.error(err);
+      res.status(500).send("Ошибка при регистрации");
+    } else {
+      res.status(200).send("Регистрация успешна!");
+      console.log(`[БД] Зарегистрирован новый юзер: ${name}`);
+    }
   });
+  stmt.finalize();
+});
 
-  app.listen(3000, () => {
-    console.log('Сервер запущен: http://localhost:3000');
+// Логин
+app.post('/login', (req, res) => {
+  const { username, password } = req.body;
+
+  db.get("SELECT * FROM users WHERE name = ?", [username], (err, user) => {
+    if (err) {
+      return res.status(500).json({ message: 'Ошибка сервера' });
+    }
+    if (!user) {
+      return res.status(401).json({ message: 'Пользователь не найден' });
+    }
+
+    if (user.password === password) {
+      res.status(200).json({ message: 'Успешный вход' });
+    } else {
+      res.status(401).json({ message: 'Неверный пароль' });
+    }
   });
+});
 
+// Запуск сервера всегда в самом конце
+const PORT = 5500;
+app.listen(PORT, () => {
+  console.log(`🚀 Сервер готов: http://localhost:${PORT}/`);
 });
